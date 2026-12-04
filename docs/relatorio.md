@@ -200,7 +200,7 @@ Fora da Sepolia, o botão pede a troca de rede. Sem o endereço do contrato, a p
 
 ## 9. Vídeo
 
-O arquivo `docs/campuscoin-demo.mp4` dura cerca de 1 minuto e 24 segundos, dentro do limite de 5 minutos. Ele percorre, com legendas, o contrato no Etherscan, o deploy, o frontend com saldo, a transferência de 1 CMP e o uso na biblioteca. O endereço do repositório fecha a sequência.
+O arquivo `docs/campuscoin-demo.mp4` dura cerca de 1 minuto e 44 segundos, dentro do limite de 5 minutos. A gravação foi feita no Firefox, com a MetaMask desbloqueada na conta `0xbE52…0bc2`. Ela mostra o frontend na Sepolia com saldo de 999.998 CMP, a extensão MetaMask e, no Etherscan, o token CampusCoin (CMP): supply de 999.999, dois holders e as três transferências (emissão, transferência de 1 CMP e uso na biblioteca).
 
 ## 10. Referências
 
