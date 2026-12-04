@@ -1,23 +1,20 @@
 # CampusCoin (CMP)
 
-Token ERC-20 do campus para eventos, biblioteca e premiações. O contrato usa OpenZeppelin, com duas funções extras adaptadas ao uso universitário: `award` (mint com teto) e `spend` (burn ligado a um serviço). O frontend conecta a MetaMask na Sepolia, mostra saldo e envia transferências.
+A CampusCoin é uma moeda digital pensada para circular dentro da universidade. Eventos, biblioteca e premiações hoje costumam ficar espalhados em listas e planilhas. O CMP junta isso num token ERC-20 na Ethereum: qualquer pessoa consegue conferir o saldo, o supply e o histórico das transações.
 
-## O que a prova pede
+O contrato parte da implementação da OpenZeppelin e acrescenta duas funções próprias do campus. `award` cunha tokens para um aluno, com um motivo registrado na blockchain, sem ultrapassar o teto de emissão. `spend` queima tokens quando alguém usa um serviço — biblioteca, cantina, inscrição em evento — e deixa esse uso registrado.
 
-| Entrega | Onde está |
-| --- | --- |
-| Smart contract ERC-20 | `contracts/CampusCoin.sol` |
-| Extras: mint e burn | `award` e `spend` |
-| Deploy na Sepolia | `npm run deploy:sepolia` |
-| Frontend Web3 | `frontend/` |
-| Relatório | `docs/relatorio.md` |
+O frontend conecta a MetaMask na rede de testes Sepolia, mostra o saldo e envia transferências.
 
-Funções padrão do ERC-20 (`name`, `symbol`, `totalSupply`, `balanceOf`, `transfer`) vêm do OpenZeppelin. O contrato do projeto acrescenta `constructor`, `mapping`, `require` e as funções públicas do campus.
+## Como o token funciona
 
-## Papéis
+No deploy, a tesouraria recebe 1.000.000 CMP. Essa carteira paga eventos e custeio. Ela não vira dona do contrato só por receber os tokens.
 
-- **Owner** (carteira que faz o deploy): pode chamar `award` e cunhar CMP até o teto de 10.000.000.
-- **Tesouraria**: recebe 1.000.000 CMP no deploy. Pode transferir e gastar, mas não premia, a menos que seja a mesma carteira do owner.
+Quem publica o contrato é o owner. Só essa carteira pode chamar `award` e cunhar CMP para alunos, até o teto de 10.000.000. A premiação é um ato da administração, por isso a emissão extra fica centralizada, limitada por esse teto.
+
+Qualquer portador pode transferir o próprio saldo ou chamar `spend` para gastar CMP num serviço do campus. Esse gasto destrói os tokens e atualiza o quanto aquela carteira já consumiu. A transferência não cobra taxa: o valor que sai é o valor que chega.
+
+CMP não representa participação na universidade e não promete rendimento. O uso previsto é interno: circular valor entre alunos, atléticas e serviços do campus, com as regras visíveis no contrato.
 
 ## Testes locais
 
@@ -30,10 +27,10 @@ npm run gas
 ## Deploy na Sepolia
 
 1. Instale a MetaMask e mude a rede para Sepolia.
-2. Pegue ETH de teste em um faucet da Sepolia (por exemplo [Google Cloud](https://cloud.google.com/application/web3/faucet/ethereum/sepolia) ou [Alchemy](https://www.alchemy.com/faucets/ethereum-sepolia)).
-3. Copie `.env.example` para `.env` e preencha `PRIVATE_KEY` com a chave da carteira que será owner.
-4. Opcional: `TREASURY_ADDRESS` se a tesouraria for outra carteira.
-5. Publique:
+2. Pegue ETH de teste em um faucet da Sepolia, por exemplo o da [Google Cloud](https://cloud.google.com/application/web3/faucet/ethereum/sepolia) ou o da [Alchemy](https://www.alchemy.com/faucets/ethereum-sepolia).
+3. Copie `.env.example` para `.env` e preencha `PRIVATE_KEY` com a chave da carteira que será o owner.
+4. Se a tesouraria for outra carteira, preencha também `TREASURY_ADDRESS`.
+5. Publique o contrato:
 
 ```bash
 npm install
@@ -42,13 +39,13 @@ npm run deploy:sepolia
 
 O script imprime o endereço, o hash e os links do Etherscan, e grava `frontend/src/deployment.json`.
 
-Para verificar o código no explorer, com `ETHERSCAN_API_KEY` no `.env`:
+Para publicar o código-fonte no explorer, com `ETHERSCAN_API_KEY` no `.env`:
 
 ```bash
 npx hardhat verify --network sepolia ENDERECO_DO_CONTRATO ENDERECO_DA_TESOURARIA
 ```
 
-O último argumento é o endereço passado ao `constructor`.
+O último argumento é o endereço passado ao construtor.
 
 ## Frontend
 
@@ -57,8 +54,4 @@ npm --prefix frontend install
 npm run frontend
 ```
 
-Abra `http://localhost:5173`. Conecte a MetaMask na Sepolia. Dá para ver o saldo, transferir CMP e queimar tokens em um serviço do campus. O formulário de premiação só aparece para o owner.
-
-## Vídeo
-
-Grave até 5 minutos, nesta ordem: contrato no Etherscan, conexão da MetaMask, saldo, uma transferência confirmada e, se quiser, um `spend` ou um `award`.
+Abra `http://localhost:5173`, conecte a MetaMask na Sepolia e use o saldo para transferir CMP ou queimar tokens em um serviço do campus. O formulário de premiação só aparece para a carteira do owner.
