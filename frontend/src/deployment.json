@@ -1,9 +1,9 @@
 {
-  "address": "0xD06670ecD8beC12c8758d0F323981B92d4EE7D0a",
-  "network": "sepolia",
-  "chainId": 11155111,
-  "deployHash": "0x87e3209859ba67bdf7033de21d0460a4b3dbb99697bc0bbf83c8cb26a01178e7",
-  "treasury": "0xbE52624Ed5c314aA12f2AE58a03Fb87568ea0bc2",
-  "deployer": "0xbE52624Ed5c314aA12f2AE58a03Fb87568ea0bc2",
-  "gasUsed": "6478645"
+  "address": "",
+  "network": "",
+  "chainId": null,
+  "deployHash": "",
+  "treasury": "",
+  "deployer": "",
+  "gasUsed": ""
 }

@@ -1,16 +1,10 @@
 # CampusCoin (CMP)
 
-Repositório: https://github.com/annalwisa/campus-coin
+A CampusCoin é uma moeda digital pensada para circular dentro da universidade. Eventos, biblioteca e premiações hoje costumam ficar espalhados em listas e planilhas. O CMP junta isso num token ERC-20: o saldo, o supply e o histórico das transferências ficam registrados no contrato.
 
-Contrato na Sepolia: [`0xD06670ecD8beC12c8758d0F323981B92d4EE7D0a`](https://sepolia.etherscan.io/address/0xD06670ecD8beC12c8758d0F323981B92d4EE7D0a)
+O contrato parte da implementação da OpenZeppelin e acrescenta duas funções próprias do campus. `award` cunha tokens para um aluno, com um motivo registrado, sem ultrapassar o teto de emissão. `spend` queima tokens quando alguém usa um serviço — biblioteca, cantina, inscrição em evento — e deixa esse uso registrado.
 
-O relatório em PDF está em `docs/relatorio.pdf` e o vídeo da demonstração em `docs/campuscoin-demo.mp4`.
-
-A CampusCoin é uma moeda digital pensada para circular dentro da universidade. Eventos, biblioteca e premiações hoje costumam ficar espalhados em listas e planilhas. O CMP junta isso num token ERC-20 na Ethereum: qualquer pessoa consegue conferir o saldo, o supply e o histórico das transações.
-
-O contrato parte da implementação da OpenZeppelin e acrescenta duas funções próprias do campus. `award` cunha tokens para um aluno, com um motivo registrado na blockchain, sem ultrapassar o teto de emissão. `spend` queima tokens quando alguém usa um serviço — biblioteca, cantina, inscrição em evento — e deixa esse uso registrado.
-
-O frontend conecta a MetaMask na rede de testes Sepolia, mostra o saldo e envia transferências.
+O frontend conecta a MetaMask, mostra o saldo e envia transferências.
 
 ## Como o token funciona
 
@@ -30,29 +24,6 @@ npm test
 npm run gas
 ```
 
-## Deploy na Sepolia
-
-1. Instale a MetaMask e mude a rede para Sepolia.
-2. Pegue ETH de teste em um faucet da Sepolia, por exemplo o da [Google Cloud](https://cloud.google.com/application/web3/faucet/ethereum/sepolia) ou o da [Alchemy](https://www.alchemy.com/faucets/ethereum-sepolia).
-3. Copie `.env.example` para `.env` e preencha `PRIVATE_KEY` com a chave da carteira que será o owner.
-4. Se a tesouraria for outra carteira, preencha também `TREASURY_ADDRESS`.
-5. Publique o contrato:
-
-```bash
-npm install
-npm run deploy:sepolia
-```
-
-O script imprime o endereço, o hash e os links do Etherscan, e grava `frontend/src/deployment.json`.
-
-Para publicar o código-fonte no explorer, com `ETHERSCAN_API_KEY` no `.env`:
-
-```bash
-npx hardhat verify --network sepolia ENDERECO_DO_CONTRATO ENDERECO_DA_TESOURARIA
-```
-
-O último argumento é o endereço passado ao construtor.
-
 ## Frontend
 
 ```bash
@@ -60,4 +31,6 @@ npm --prefix frontend install
 npm run frontend
 ```
 
-Abra `http://localhost:5173`, conecte a MetaMask na Sepolia e use o saldo para transferir CMP ou queimar tokens em um serviço do campus. O formulário de premiação só aparece para a carteira do owner.
+Abra `http://localhost:5173` e conecte a MetaMask. Dá para ver o saldo, transferir CMP e queimar tokens em um serviço do campus. O formulário de premiação só aparece para a carteira do owner.
+
+O endereço do contrato fica em `frontend/src/deployment.json`. Sem esse endereço a interface abre, mas não envia transação. O script de deploy preenche o arquivo na máquina local.
