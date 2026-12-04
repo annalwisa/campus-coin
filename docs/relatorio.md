@@ -4,6 +4,9 @@ Relatório técnico — token ERC-20 para o campus
 Disciplina: Blockchain, Smart Contracts e Web3  
 Rede alvo: Ethereum Sepolia
 
+Repositório: https://github.com/annalwisa/campus-coin  
+Vídeo: `docs/campuscoin-demo.mp4`
+
 ## 1. Introdução
 
 A CampusCoin (símbolo CMP) é uma moeda digital do campus. Ela serve para circular valor em atividades que hoje ficam espalhadas em listas e planilhas: inscrição em eventos, uso da biblioteca e premiação de alunos.
@@ -145,13 +148,23 @@ Suíte em `test/CampusCoin.js`. Comando: `npm test`. Resultado desta versão: 7 
 | Uso no campus | `spend` queima, reduz o supply e preenche `spentOnCampus` |
 | Uso inválido | quantidade zero, serviço vazio ou saldo insuficiente |
 
-Evidências ainda a colar depois do deploy na Sepolia:
+Evidências registradas em 4 de dezembro de 2026. A suíte local continua com 7 testes passando. Na Sepolia, a tesouraria transferiu 1 CMP para `0x1CA8E4C840Df1C3f2e522C81bF3B17f41d1768Db` e queimou 1 CMP no serviço Biblioteca. O saldo da tesouraria ficou em 999.998 CMP, e `spentOnCampus` ficou em 1 CMP.
 
-- [ ] saída de `npm test`
-- [ ] contrato no Etherscan (código, supply, owner)
-- [ ] MetaMask na Sepolia, com saldo de CMP
-- [ ] transferência confirmada no app e no explorer
-- [ ] um `spend` ou um `award`
+- [x] saída de `npm test` (7 testes)
+- [x] contrato no Etherscan, com nome, símbolo e supply
+- [x] frontend com a carteira `0xbE526…a0bc2` na Sepolia e saldo de CMP
+- [x] transferência confirmada no explorer
+- [x] `spend` de 1 CMP na biblioteca
+
+![Token CampusCoin no Etherscan](prints/etherscan-token.png)
+
+![Deploy na Sepolia](prints/etherscan-deploy.png)
+
+![Frontend com saldo e premiação](prints/app-conectado.png)
+
+![Transferência de 1 CMP](prints/etherscan-transfer.png)
+
+![Uso na biblioteca](prints/etherscan-spend.png)
 
 ### Deploy
 
@@ -166,6 +179,10 @@ Evidências ainda a colar depois do deploy na Sepolia:
 | Tesouraria | `0xbE52624Ed5c314aA12f2AE58a03Fb87568ea0bc2` |
 | Gas usado no deploy | 6.478.645 |
 | Custo | cerca de 0,00000352 ETH |
+| Transferência de 1 CMP | `0x105b4de94dbad8a1201192863934c5a709843e5c019def713adc5863551533eb` |
+| Uso na biblioteca | `0x70dd3c1f543a66df547bc9027828520d7f13a38fb0e7546aa250ef8933731e75` |
+| Destino da transferência | `0x1CA8E4C840Df1C3f2e522C81bF3B17f41d1768Db` |
+| Repositório | https://github.com/annalwisa/campus-coin |
 
 A tesouraria e o owner são a mesma carteira. Ela recebeu 1.000.000 CMP no deploy e é a única que pode premiar.
 
@@ -181,14 +198,9 @@ O painel também mostra supply contra o teto, o total já premiado e o total já
 
 Fora da Sepolia, o botão pede a troca de rede. Sem o endereço do contrato, a página avisa e não dispara transação.
 
-## 9. Roteiro do vídeo (até 5 min)
+## 9. Vídeo
 
-1. Mostrar o contrato no Etherscan: nome CampusCoin, símbolo CMP, supply.
-2. Abrir o frontend, conectar a MetaMask e mostrar a rede Sepolia.
-3. Mostrar o saldo.
-4. Transferir uma quantia pequena para outra carteira e esperar o hash.
-5. Abrir a transação no explorer.
-6. Se der tempo, gastar CMP em "Biblioteca" ou premiar um endereço de teste.
+O arquivo `docs/campuscoin-demo.mp4` dura cerca de 1 minuto e 24 segundos, dentro do limite de 5 minutos. Ele percorre, com legendas, o contrato no Etherscan, o deploy, o frontend com saldo, a transferência de 1 CMP e o uso na biblioteca. O endereço do repositório fecha a sequência.
 
 ## 10. Referências
 

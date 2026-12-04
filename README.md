@@ -1,5 +1,11 @@
 # CampusCoin (CMP)
 
+Repositório: https://github.com/annalwisa/campus-coin
+
+Contrato na Sepolia: [`0xD06670ecD8beC12c8758d0F323981B92d4EE7D0a`](https://sepolia.etherscan.io/address/0xD06670ecD8beC12c8758d0F323981B92d4EE7D0a)
+
+O relatório em PDF está em `docs/relatorio.pdf` e o vídeo da demonstração em `docs/campuscoin-demo.mp4`.
+
 A CampusCoin é uma moeda digital pensada para circular dentro da universidade. Eventos, biblioteca e premiações hoje costumam ficar espalhados em listas e planilhas. O CMP junta isso num token ERC-20 na Ethereum: qualquer pessoa consegue conferir o saldo, o supply e o histórico das transações.
 
 O contrato parte da implementação da OpenZeppelin e acrescenta duas funções próprias do campus. `award` cunha tokens para um aluno, com um motivo registrado na blockchain, sem ultrapassar o teto de emissão. `spend` queima tokens quando alguém usa um serviço — biblioteca, cantina, inscrição em evento — e deixa esse uso registrado.

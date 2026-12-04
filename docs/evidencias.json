@@ -1,0 +1,9 @@
+{
+  "token": "0xD06670ecD8beC12c8758d0F323981B92d4EE7D0a",
+  "from": "0xbE52624Ed5c314aA12f2AE58a03Fb87568ea0bc2",
+  "demoAddress": "0x1CA8E4C840Df1C3f2e522C81bF3B17f41d1768Db",
+  "transferHash": "0x105b4de94dbad8a1201192863934c5a709843e5c019def713adc5863551533eb",
+  "spendHash": "0x70dd3c1f543a66df547bc9027828520d7f13a38fb0e7546aa250ef8933731e75",
+  "balanceCmp": "999998.0",
+  "spentOnCampus": "1.0"
+}
